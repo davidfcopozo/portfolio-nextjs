@@ -1,7 +1,7 @@
 .social-icons {
   position: fixed;
   bottom: 0;
-  left: 4rem;
+  left: 2.5rem;
   &-list {
     list-style-type: none;
     display: flex;
@@ -43,10 +43,13 @@
       background-color: var(--light-slate);
     }
   }
-  @media screen and (max-width: 1080px) {
-    left: 2rem;
+  @media screen and (max-width: 1320px) {
+    left: 1rem;
+    &-list-item-link {
+      padding: 8px;
+    }
   }
-  @media screen and (max-width: 768px) {
+  @media screen and (max-width: 767px) {
     display: none;
   }
 }

@@ -93,7 +93,11 @@ function Index() {
     <div className={`app`}>
       <SuccessProvider>
         <Head>
-          <title>David Francisco</title>
+          <title>David Francisco — Fullstack Developer</title>
+          <meta
+            name="description"
+            content="Fullstack Developer building thoughtful web and mobile applications."
+          />
           <link rel="shortcut icon" href="/favicon.ico" />
         </Head>
         {showContent && (

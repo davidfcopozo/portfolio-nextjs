@@ -17,6 +17,7 @@ function Logo() {
         />
       </g>
       <path
+        fill="none"
         stroke="currentColor"
         strokeWidth="5"
         strokeLinecap="round"

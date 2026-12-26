@@ -1,30 +1,30 @@
 {
   "nameField": {
-    "en": "Name:",
-    "es": "Nombre:"
+    "en": "Your Name",
+    "es": "Tu nombre"
   },
   "namePlaceholder": {
-    "en": "John Doe",
-    "es": "Juan Pérez"
+    "en": "Alex Rivera",
+    "es": "Alex Rivera"
   },
   "emailField": {
-    "en": "E-Mail:",
-    "es": "Correo:"
+    "en": "Email Address",
+    "es": "Correo electrónico"
   },
   "emailPlaceholder": {
-    "en": "your-email@example.com",
-    "es": "tu-correo@ejemplo.com"
+    "en": "you@example.com",
+    "es": "tu@ejemplo.com"
   },
   "detailsField": {
-    "en": "Message:",
-    "es": "Mensaje:"
+    "en": "Message",
+    "es": "Mensaje"
   },
   "detailsPlaceholder": {
-    "en": "Type your message here...",
-    "es": "Escriba su mensaje aquí..."
+    "en": "Tell me about your project or role...",
+    "es": "Cuéntame sobre tu proyecto o propuesta..."
   },
   "submitButton": {
-    "en": "Send",
-    "es": "Enviar"
+    "en": "Send Message",
+    "es": "Enviar mensaje"
   }
 }

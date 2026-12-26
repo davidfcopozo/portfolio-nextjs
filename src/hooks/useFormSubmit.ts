@@ -27,7 +27,7 @@ const useFormSubmit = () => {
             Accept: "application/json",
           },
           body: JSON.stringify({
-            NName: values.name,
+            Name: values.name,
             Email: values.email,
             Details: values.details,
           }),

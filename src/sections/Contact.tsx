@@ -1,5 +1,5 @@
-import Button from "@/components/Button";
-import React from "react";
+import Link from "next/link";
+import { FiMail } from "react-icons/fi";
 import { motion } from "framer-motion";
 import ContactForm from "@/components/ContactForm";
 import { useInView } from "react-intersection-observer";
@@ -15,10 +15,8 @@ const Contact = ({
   language: "en" | "es";
 }) => {
   const { ref } = useInView({
-    threshold: 0.5,
-    onChange: (inView) => {
-      if (inView) onVisible(id);
-    },
+    threshold: 0.35,
+    onChange: (inView) => inView && onVisible(id),
   });
 
   return (
@@ -26,28 +24,23 @@ const Contact = ({
       ref={ref}
       className="contact"
       id={id}
-      initial="hidden"
-      whileInView="visible"
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.6 }}
-      variants={{
-        visible: { opacity: 1, y: -50 },
-        hidden: { opacity: 0, y: 0 },
-      }}
+      transition={{ duration: 0.45 }}
     >
-      <h2 className="contact-sub-title">
-        {contactSectionData.title[language]}
-      </h2>
-      <p className="contact-text">{contactSectionData.subtitle[language]}</p>
-      <div className="contact-cta">
-        <Button
-          link="mailto:davidfco.pozo@gmail.com"
-          text={contactSectionData.button[language]}
-        />
+      <div className="contact-intro">
+        <h2 className="contact-sub-title">{contactSectionData.title[language]}</h2>
+        <p className="contact-text">
+          {language === "en"
+            ? "Have a project in mind or want to collaborate? Feel free to send me an email or drop a message here."
+            : "¿Tienes un proyecto en mente o quieres colaborar? Escríbeme un correo o déjame un mensaje aquí."}
+        </p>
+        <Link className="btn btn-outline contact-cta" href="mailto:davidfco.pozo@gmail.com">
+          <FiMail aria-hidden="true" />
+          {contactSectionData.button[language]}
+        </Link>
       </div>
-      <p className="contact-form-text">
-        {contactSectionData.alternative[language]}
-      </p>
       <ContactForm language={language} />
     </motion.section>
   );

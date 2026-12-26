@@ -1,9 +1,8 @@
 import Button from "@/components/Button";
 import Logo from "@/components/Logo";
 import Link from "next/link";
-import { GiHamburgerMenu } from "react-icons/gi";
-import { CgClose } from "react-icons/cg";
-import React, { useEffect, useLayoutEffect, useState } from "react";
+import { FiMenu, FiX } from "react-icons/fi";
+import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import sectionLinks from "@/data/sectionLinks.json";
 import LanguageButton from "@/components/LanguageButton";
@@ -21,152 +20,88 @@ function Navbar({
   const [navbarVisible, setNavbarVisible] = useState(false);
   const [responsiveNavVisible, setResponsiveNavVisible] = useState(false);
 
-  useLayoutEffect(() => {
-    const handleScroll = () => {
-      setNavbarVisible(window.scrollY > 100);
-    };
-
-    window.addEventListener("scroll", handleScroll);
+  useEffect(() => {
+    const handleScroll = () => setNavbarVisible(window.scrollY > 24);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   useEffect(() => {
-    const handleNavLinkClick = (e: Event) => {
-      setResponsiveNavVisible(false);
-    };
-
-    const links = document.querySelectorAll(".nav-items-list-item-link");
-    links.forEach((link) => {
-      link.addEventListener("click", handleNavLinkClick);
-    });
-
-    return () => {
-      links.forEach((link) => {
-        link.removeEventListener("click", handleNavLinkClick);
-      });
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!responsiveNavVisible) return;
-
-    const handleBodyClick = (e: MouseEvent) => {
-      const nav = document.querySelector(".nav-items");
-      if (nav && !nav.contains(e.target as Node)) {
-        setResponsiveNavVisible(false);
-      }
-    };
-
-    document.body.addEventListener("click", handleBodyClick);
-    return () => document.body.removeEventListener("click", handleBodyClick);
+    document.body.classList.toggle("menu-open", responsiveNavVisible);
+    return () => document.body.classList.remove("menu-open");
   }, [responsiveNavVisible]);
 
-  useEffect(() => {
-    const main = document.querySelector("main");
-    if (responsiveNavVisible) {
-      main?.classList.add("blur");
-    } else {
-      main?.classList.remove("blur");
-    }
-  }, [responsiveNavVisible]);
+  const closeMenu = () => setResponsiveNavVisible(false);
 
   return (
-    <nav>
-      <div className={`wrapper ${navbarVisible ? "blur-nav" : ""}`}>
-        <motion.div
-          className="brand"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{
-            duration: 0.3,
-            ease: "easeInOut",
-          }}
-        >
-          <Link href="#hero">
+    <nav className={`site-nav ${navbarVisible ? "is-scrolled" : ""}`}>
+      <div className="nav-shell">
+        <motion.div className="brand" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+          <Link href="#hero" onClick={closeMenu} aria-label="David Francisco Home">
             <Logo />
           </Link>
         </motion.div>
-        <motion.div
-          className="nav-responsive-toggle"
-          initial={{ opacity: 0, y: 5 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{
-            duration: 0.3,
-            ease: "easeInOut",
-          }}
-        >
-          {responsiveNavVisible ? (
-            <CgClose
-              onClick={(e) => {
-                e.stopPropagation();
-                setResponsiveNavVisible(false);
-              }}
-            />
-          ) : (
-            <GiHamburgerMenu
-              onClick={(e) => {
-                e.stopPropagation();
-                setResponsiveNavVisible(true);
-              }}
-            />
-          )}
-        </motion.div>
+
         <div
-          className={`${responsiveNavVisible && "nav-responsive"} nav-items`}
+          className={`nav-items-wrapper ${responsiveNavVisible ? "is-open" : ""}`}
+          onClick={closeMenu}
         >
-          <ul className="nav-items-list">
-            {sectionLinks.map(({ name, link }, index) => (
-              <motion.li
-                key={name[language]}
-                className="nav-items-list-item"
-                initial={{ opacity: 0, y: -25 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.3,
-                  ease: "easeInOut",
-                  delay: 0.3 + index * 0.1,
-                }}
-              >
-                <Link
-                  href={link}
-                  className={`nav-items-list-item-link ${
-                    activeSection === name["en"].toLocaleLowerCase() &&
-                    activeSection !== "hero"
-                      ? "active"
-                      : ""
-                  }`}
-                >
-                  {name[language]}
-                </Link>
-              </motion.li>
-            ))}
-          </ul>
-          <motion.div
-            initial={{ opacity: 0, y: -25 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.3,
-              ease: "easeInOut",
-              delay: 0.6,
-            }}
+          <div
+            className={`nav-items ${responsiveNavVisible ? "nav-responsive" : ""}`}
+            id="primary-navigation"
           >
-            <NavSocialIcons />
-            <div className="nav-items-button">
-              <Button
-                text={language === "en" ? "Resume" : "Currículum"}
-                link={
-                  language === "en"
-                    ? "https://drive.google.com/file/d/1A3CU5NRgKrYcM9pcLLfDJmKNeap2iNfB/view"
-                    : "https://drive.google.com/file/d/1ralmqHF3OSBb1qfad0fzcSs-g1lMYLWr/view"
-                }
-                target="_blank"
-              />
-              <LanguageButton
-                language={language}
-                handleLanguageChange={handleLanguageChange}
-              />
+            <ul className="nav-items-list">
+              {sectionLinks.map(({ name, link }, index) => (
+                <motion.li
+                  key={name[language]}
+                  className="nav-items-list-item"
+                  initial={{ opacity: 0, y: -8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.25, delay: 0.15 + index * 0.04 }}
+                >
+                  <Link
+                    href={link}
+                    onClick={closeMenu}
+                    className={`nav-items-list-item-link ${
+                      activeSection === name.en.toLowerCase() ? "active" : ""
+                    }`}
+                  >
+                    {name[language]}
+                  </Link>
+                </motion.li>
+              ))}
+            </ul>
+            <div className="nav-actions">
+              <NavSocialIcons />
+              <div className="nav-actions-controls">
+                <LanguageButton language={language} handleLanguageChange={handleLanguageChange} />
+                <Button
+                  text={language === "en" ? "Resume" : "Currículum"}
+                  link={language === "en" ? "https://drive.google.com/file/d/1A3CU5NRgKrYcM9pcLLfDJmKNeap2iNfB/view" : "https://drive.google.com/file/d/1ralmqHF3OSBb1qfad0fzcSs-g1lMYLWr/view"}
+                  target="_blank"
+                />
+              </div>
             </div>
-          </motion.div>
+          </div>
+        </div>
+
+        <div className="nav-mobile-actions">
+          <LanguageButton language={language} handleLanguageChange={handleLanguageChange} />
+          <Button
+            text={language === "en" ? "Resume" : "CV"}
+            link={language === "en" ? "https://drive.google.com/file/d/1A3CU5NRgKrYcM9pcLLfDJmKNeap2iNfB/view" : "https://drive.google.com/file/d/1ralmqHF3OSBb1qfad0fzcSs-g1lMYLWr/view"}
+            target="_blank"
+          />
+          <button
+            type="button"
+            className="nav-menu-toggle"
+            onClick={() => setResponsiveNavVisible((visible) => !visible)}
+            aria-label={responsiveNavVisible ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={responsiveNavVisible}
+            aria-controls="primary-navigation"
+          >
+            {responsiveNavVisible ? <FiX aria-hidden="true" /> : <FiMenu aria-hidden="true" />}
+          </button>
         </div>
       </div>
     </nav>

@@ -1,4 +1,4 @@
-footer {
+footer.site-footer {
   display: flex;
   justify-content: center;
   align-content: center;
@@ -6,13 +6,14 @@ footer {
   min-height: 70px;
   .footer-link {
     text-decoration: none;
-    display: flex;
-    flex-direction: column;
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
     gap: 0.5rem;
     color: var(--theme-color);
     outline: 2px dashed transparent;
     transition: 0.3s ease-in-out;
-    padding: 10px;
+    padding: 0;
     font-size: var(--tsm1);
     &:focus {
       outline-color: var(--theme-color);
