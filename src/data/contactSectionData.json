@@ -4,15 +4,15 @@
     "es": "¡Hablemos!"
   },
   "subtitle": {
-    "en": "Feel free to send me an e-mail.",
-    "es": "Puedes enviarme un correo electrónico."
+    "en": "Have a project in mind or want to collaborate? Feel free to send me an email or drop a message here.",
+    "es": "¿Tienes un proyecto en mente o quieres colaborar? Escríbeme un correo o déjame un mensaje aquí."
   },
   "button": {
     "en": "Send E-Mail",
-    "es": "Enviar Correo"
+    "es": "Enviar correo"
   },
   "alternative": {
     "en": "Alternatively, you can also fill up this form and send me a message!",
-    "es": "¡Otra opción es llenar este formulario y enviarme un mensaje!"
+    "es": "También puedes completar este formulario y enviarme un mensaje."
   }
 }

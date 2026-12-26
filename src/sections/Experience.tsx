@@ -1,8 +1,50 @@
 import Link from "next/link";
-import React, { useEffect, useState } from "react";
+import { useRef, useState } from "react";
+import type { KeyboardEvent } from "react";
 import { motion } from "framer-motion";
 import experiences from "@/data/experiences.json";
-import { useInView } from "react-intersection-observer";
+
+const highlights = {
+  en: [
+    ["Designed and developed client websites using WordPress, Elementor and custom HTML, PHP, Bootstrap, CSS and JavaScript."],
+    [
+      "Collaborated with developers, designers and project managers to ship two React Native mobile apps in a simulated product team.",
+      "Built with React Native, Redux Toolkit, NativeWind, Node.js, Sequelize and Firebase; designed app flows in Miro and Figma.",
+      "Set up the project architecture and starter code for the team.",
+    ],
+    [
+      "Partnered with the client to select and customize a WordPress Elementor theme for his portfolio.",
+      "Migrated and styled the site with custom CSS, focusing on smooth performance and a polished presentation.",
+    ],
+    [
+      "Designed and built a conversion-focused website for a moving services company with Next.js, JavaScript, Framer Motion, Sass, Formik and Yup.",
+      "Optimized page speed and SEO while keeping the client involved throughout delivery.",
+    ],
+  ],
+  es: [
+    ["Diseñé y desarrollé sitios para clientes con WordPress, Elementor y HTML, PHP, Bootstrap, CSS y JavaScript personalizados."],
+    [
+      "Colaboré con desarrolladores, diseñadores y project managers para crear dos aplicaciones móviles en React Native.",
+      "Desarrollé funcionalidades con React Native, Redux Toolkit, NativeWind, Node.js, Sequelize y Firebase; diseñé flujos en Miro y Figma.",
+      "Preparé la arquitectura y el código inicial del proyecto para el equipo.",
+    ],
+    [
+      "Trabajé junto al cliente para elegir y personalizar un tema de WordPress y Elementor para su portfolio.",
+      "Migré y adapté el sitio con CSS personalizado, cuidando el rendimiento y el acabado visual.",
+    ],
+    [
+      "Diseñé y desarrollé una web para una empresa de mudanzas, orientada a conversiones, con Next.js, JavaScript, Framer Motion, Sass, Formik y Yup.",
+      "Optimicé la velocidad y el SEO, manteniendo al cliente informado durante el desarrollo.",
+    ],
+  ],
+};
+
+const dates = [
+  { en: "Mar 2025 – Apr 2025", es: "Mar 2025 – Abr 2025" },
+  { en: "Jan 2023 – Apr 2023", es: "Ene 2023 – Abr 2023" },
+  { en: "Apr 2023", es: "Abr 2023" },
+  { en: "Feb 2023", es: "Feb 2023" },
+];
 
 const Experience = ({
   id,
@@ -14,83 +56,85 @@ const Experience = ({
   language: "en" | "es";
 }) => {
   const [selected, setSelected] = useState(0);
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
-  const { ref } = useInView({
-    threshold: 0.2,
-    onChange: (inView) => {
-      if (inView) onVisible(id);
-    },
-  });
+  const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
+    const direction = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+    if (!direction) return;
 
-  useEffect(() => {
-    const transformSelected = () => {
-      const underline = document.querySelector<HTMLElement>(".underline");
-      underline!.style.top = `${selected * 2.5}rem`;
-    };
-    transformSelected();
-  }, [selected]);
+    event.preventDefault();
+    const nextIndex = (selected + direction + experiences.length) % experiences.length;
+    setSelected(nextIndex);
+    tabRefs.current[nextIndex]?.focus();
+  };
 
   return (
     <motion.section
-      ref={ref}
-      className={id}
+      className="experience"
       id={id}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true }}
-      transition={{ duration: 0.5 }}
-      variants={{
-        visible: { opacity: 1, y: -20 },
-        hidden: { opacity: 0, y: 0 },
-      }}
+      onViewportEnter={() => onVisible(id)}
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.45 }}
     >
-      <div className="title">
-        <h2>{language === "en" ? "My Experience" : "Mis Experiencias"}</h2>
+      <div className="section-heading">
+        <h2>{language === "en" ? "Experience" : "Experiencia"}</h2>
+        <p>
+          {language === "en"
+            ? "Places I have built web and mobile products."
+            : "Equipos y clientes con los que he creado productos web y móviles."}
+        </p>
       </div>
-      <div className="container">
-        <ul className="exp-slider">
-          <div className="underline"></div>
-          {experiences &&
-            experiences.map((experience, index) => {
-              return (
-                <li
-                  className={`exp-slider-item ${
-                    index === selected && "exp-slider-item-selected"
-                  }`}
-                  onClick={() => setSelected(index)}
-                  key={experience.name[language]}
-                >
-                  <span>{experience.name[language]}</span>
-                </li>
-              );
-            })}
-        </ul>
-        <div className="exp-details">
-          <div className="exp-details-position">
+
+      <div className="experience-layout">
+        <div className="experience-tabs" role="tablist" aria-label={language === "en" ? "Work experience" : "Experiencia laboral"}>
+          {experiences.map((experience, index) => (
+            <button
+              aria-selected={selected === index}
+              className={`experience-tab${selected === index ? " is-selected" : ""}`}
+              id={`experience-tab-${index}`}
+              key={experience.name.en}
+              onClick={() => setSelected(index)}
+              onKeyDown={handleTabKeyDown}
+              ref={(element) => { tabRefs.current[index] = element; }}
+              role="tab"
+              tabIndex={selected === index ? 0 : -1}
+              type="button"
+            >
+              {experience.name[language]}
+            </button>
+          ))}
+        </div>
+
+        <motion.article
+          animate={{ opacity: 1, y: 0 }}
+          aria-labelledby={`experience-tab-${selected}`}
+          className="experience-panel"
+          id={`experience-panel-${selected}`}
+          key={selected}
+          role="tabpanel"
+          initial={{ opacity: 0, y: 8 }}
+          transition={{ duration: 0.2 }}
+        >
+          <header className="experience-panel-heading">
             <h3>
-              <span>{experiences[selected].role[language]}</span>
-              <span className="exp-details-position-company">
-                &nbsp;@&nbsp;
-                <Link href={experiences[selected].url} className="link">
+              {experiences[selected].role[language]}
+              <span>
+                {" @ "}
+                <Link href={experiences[selected].url} target="_blank" rel="noopener noreferrer">
                   {experiences[selected].name[language]}
                 </Link>
               </span>
             </h3>
-            <p className="exp-details-range">
-              {experiences[selected].start[language]} &ndash;{" "}
-              {experiences[selected].end[language]}
-            </p>
-            <ul className="exp-details-list">
-              {experiences[selected].shortDescription[language].map(
-                (description, index) => (
-                  <li key={index} className="exp-details-list-item">
-                    {description}
-                  </li>
-                )
-              )}
-            </ul>
-          </div>
-        </div>
+            <p>{dates[selected][language]}</p>
+          </header>
+          <ul>
+            {highlights[language][selected].map((highlight) => (
+              <li key={highlight}>{highlight}</li>
+            ))}
+          </ul>
+        </motion.article>
       </div>
     </motion.section>
   );

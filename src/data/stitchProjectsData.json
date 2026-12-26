@@ -1,0 +1,79 @@
+[
+  {
+    "featured": true,
+    "image": "/techycomm.webp",
+    "name": { "en": "TechyComm", "es": "TechyComm" },
+    "category": { "en": "Web App", "es": "Aplicación web" },
+    "description": {
+      "en": "Social blog platform allowing users to publish, share, and explore technical content dynamically.",
+      "es": "Plataforma social de blogs para publicar, compartir y descubrir contenido tecnológico de forma dinámica."
+    },
+    "technologies": "Next.js · Tailwind · MongoDB",
+    "github": "https://github.com/davidfcopozo/personal-blog",
+    "website": "https://personal-blog-zy4i.vercel.app"
+  },
+  {
+    "featured": true,
+    "image": "/sound-scale.webp",
+    "name": { "en": "SoundScale", "es": "SoundScale" },
+    "category": { "en": "Mobile", "es": "Móvil" },
+    "description": {
+      "en": "React Native music player featuring Expo-AV audio playback, Redux Toolkit state, and shareable release builds.",
+      "es": "Reproductor musical en React Native con audio mediante Expo-AV, estado global con Redux Toolkit y versiones listas para compartir."
+    },
+    "technologies": "React Native · Redux · Expo",
+    "github": "https://github.com/No-Country/s7-25-ft-desafioreactnative"
+  },
+  {
+    "featured": true,
+    "image": "/mascotapp.webp",
+    "name": { "en": "MascotApp", "es": "MascotApp" },
+    "category": { "en": "Mobile", "es": "Móvil" },
+    "description": {
+      "en": "Fullstack React Native app with Firebase authentication, real-time chat, and password recovery web flow.",
+      "es": "Aplicación fullstack en React Native con autenticación de Firebase, chat en tiempo real y recuperación de contraseña desde la web."
+    },
+    "technologies": "React Native · Firebase · Expo",
+    "github": "https://github.com/No-Country/C9-37-ReactNative"
+  },
+  {
+    "featured": false,
+    "name": { "en": "Jorge García's Website", "es": "Sitio web de Jorge García" },
+    "description": {
+      "en": "Custom Elementor WordPress revamp designed for smooth navigation and clean portfolio presentation.",
+      "es": "Rediseño personalizado en WordPress y Elementor, con navegación fluida y una presentación clara del portfolio."
+    },
+    "technologies": "WordPress · Elementor · Custom CSS",
+    "website": "https://www.rainbowgeorge.es/"
+  },
+  {
+    "featured": false,
+    "name": { "en": "Transportes Ligeros JuanK", "es": "Transportes Ligeros JuanK" },
+    "description": {
+      "en": "Moving company landing site engineered to boost conversion rates with clear, non-intrusive calls to action.",
+      "es": "Web para una empresa de mudanzas, pensada para mejorar las conversiones con llamadas a la acción claras y nada intrusivas."
+    },
+    "technologies": "Next.js · Framer Motion · Sass · Formik",
+    "website": "https://transportesligerosjuank-k3y7f62b1-davidfcopozo.vercel.app/"
+  },
+  {
+    "featured": false,
+    "name": { "en": "Budget Buddy", "es": "Budget Buddy" },
+    "description": {
+      "en": "Fullstack expense tracker extended with a Node/MongoDB backend, multilingual support, and dark mode.",
+      "es": "Gestor de gastos fullstack con backend en Node y MongoDB, soporte multilingüe y modo oscuro."
+    },
+    "technologies": "React · Node.js · Express · MongoDB",
+    "website": "https://budget-buddy-d0db6.web.app/"
+  },
+  {
+    "featured": false,
+    "name": { "en": "Shortlify", "es": "Shortlify" },
+    "description": {
+      "en": "Responsive URL shortener landing page with live API integration and persistent local storage.",
+      "es": "Acortador de enlaces adaptable, con integración de una API en vivo y almacenamiento local persistente."
+    },
+    "technologies": "React · Sass · REST API · Local Storage",
+    "website": "https://davidfcopozo.github.io/url-shortener-app/"
+  }
+]

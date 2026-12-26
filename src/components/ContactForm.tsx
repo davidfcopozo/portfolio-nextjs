@@ -5,6 +5,7 @@ import yupContactFormValidation from "@/helpers/yupContactFormValidation";
 import useFormSubmit from "@/hooks/useFormSubmit";
 import LoadingIndicator from "./LoadingIndicator";
 import contactFormData from "@/data/contactFormData.json";
+import { FiMail } from "react-icons/fi";
 
 interface Values {
   name: string;
@@ -72,18 +73,21 @@ const ContactForm = ({ language }: { language: "en" | "es" }) => {
                 <label className="form-input-label" htmlFor="email">
                   {contactFormData.emailField[language]}
                 </label>
-                <Field
-                  className={`form-input-field ${
-                    formik.touched.email && formik.errors.email ? "invalid" : ""
-                  } ${
-                    formik.touched.name && !formik.errors.email ? "valid" : ""
-                  }`}
-                  type="email"
-                  name="email"
-                  id="email"
-                  placeholder={contactFormData.emailPlaceholder[language]}
-                  required
-                />
+                <div className="form-field-with-icon">
+                  <FiMail aria-hidden="true" />
+                  <Field
+                    className={`form-input-field ${
+                      formik.touched.email && formik.errors.email ? "invalid" : ""
+                    } ${
+                      formik.touched.email && !formik.errors.email ? "valid" : ""
+                    }`}
+                    type="email"
+                    name="email"
+                    id="email"
+                    placeholder={contactFormData.emailPlaceholder[language]}
+                    required
+                  />
+                </div>
                 <ErrorMessage
                   name="email"
                   render={(msg) => <TextError>{msg}</TextError>}
@@ -100,7 +104,7 @@ const ContactForm = ({ language }: { language: "en" | "es" }) => {
                       ? "invalid"
                       : ""
                   } ${
-                    formik.touched.name && !formik.errors.details ? "valid" : ""
+                    formik.touched.details && !formik.errors.details ? "valid" : ""
                   }`}
                   as="textarea"
                   name="details"
@@ -120,14 +124,7 @@ const ContactForm = ({ language }: { language: "en" | "es" }) => {
                 type="submit"
                 onClick={clickHandler}
                 disabled={!formik.isValid || formik.isSubmitting ? true : false}
-                style={{
-                  backgroundColor:
-                    !formik.isValid || formik.isSubmitting ? "white" : "",
-                  color:
-                    !formik.isValid || formik.isSubmitting
-                      ? "black"
-                      : "#0a192f",
-                }}
+
               >
                 {contactFormData.submitButton[language]}
               </button>

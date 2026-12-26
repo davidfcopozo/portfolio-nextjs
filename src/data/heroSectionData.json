@@ -4,15 +4,15 @@
     "es": "¡Hola!"
   },
   "name": {
-    "en": "I'm David Francisco",
-    "es": "Soy David Francisco"
+    "en": "I'm David Francisco.",
+    "es": "Soy David Francisco."
   },
   "location": {
-    "en": "based on ...the web.",
-    "es": "de ...la web."
+    "en": "Fullstack Developer based on the web.",
+    "es": "Desarrollador fullstack dedicado a la web."
   },
   "description": {
-    "en": "I'm a Fullstack Developer that loves building things for the web.",
-    "es": "Soy un Desarrollador Fullstack que ama desarrollar para la web."
+    "en": "I build clean, fast web and mobile applications—combining thoughtful interfaces with reliable backend architecture.",
+    "es": "Creo aplicaciones web y móviles rápidas y cuidadas, combinando interfaces intuitivas con una arquitectura backend fiable."
   }
 }

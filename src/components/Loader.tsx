@@ -48,6 +48,7 @@ function Loader({ isLoading }: LoaderProps): ReactElement {
                 exit={{
                   scale: 2,
                 }}
+                fill="none"
                 stroke="currentColor"
                 strokeWidth="5"
                 strokeLinecap="round"
